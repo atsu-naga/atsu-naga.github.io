@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Personal academic website — research in knot theory and quantum topology.">
+  <title>Atsuhide Nagasaka | Mathematics</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #faf9f6;
+      --ink: #222927;
+      --muted: #626b67;
+      --accent: #245d55;
+      --line: #dedfd8;
+      --panel: #f0f2ec;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", Meiryo, sans-serif;
+      --serif: Georgia, "Times New Roman", "Yu Mincho", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15.5px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .shell { max-width: 1100px; padding: 0 48px; margin: 0 auto; }
+    .masthead { border-bottom: 1px solid var(--line); }
+    .masthead .shell { display: flex; align-items: center; justify-content: space-between; min-height: 82px; gap: 24px; }
+    .brand { color: var(--ink); text-decoration: none; font-family: var(--serif); font-size: 21px; font-weight: bold; letter-spacing: -.025em; white-space: nowrap; }
+    nav { display: flex; gap: 24px; flex-wrap: wrap; font-size: 13px; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) 225px; align-items: center; gap: 60px; padding: 74px 0 58px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 15px; color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero > div { container-type: inline-size; }
+    h1 {
+      display: flex;
+      align-items: baseline;
+      gap: .25em;
+      font: normal clamp(20px, 3.65vw, 48px)/1.43 var(--serif);
+      font-size: min(clamp(32px, 4.45vw, 48px), 7.5cqi);
+      letter-spacing: -.02em;
+      white-space: nowrap;
+      margin: 0 0 15px;
+    }
+    .name-slash { font-size: .82em; line-height: 1; color: var(--muted); }
+    .name-ja {
+      transform: translateY(-.055em);
+      font: 600 .76em/1.2 "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+      letter-spacing: .04em;
+    }
+    .affiliation { color: var(--muted); font-size: 15px; line-height: 1.6; margin: 0 0 24px; }
+    .intro { max-width: 610px; font-size: 17px; line-height: 1.8; margin: 0; }
+    .figure { margin: 0; text-align: center; color: var(--muted); }
+    .figure svg { width: 100%; max-width: 210px; height: auto; display: block; margin: auto; }
+    .figure figcaption { font-family: var(--serif); font-size: 12px; font-style: italic; margin-top: 7px; }
+    main { padding-bottom: 28px; }
+    section { display: grid; grid-template-columns: 205px minmax(0, 1fr); gap: 38px; padding: 40px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 28px; }
+    h2 { font: normal 29px/1.25 var(--serif); letter-spacing: -.025em; margin: 0 0 8px; }
+    .section-label p { color: var(--muted); font-size: 12px; margin: 0; }
+    .section-body > :last-child { margin-bottom: 0; }
+    .interests { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 24px; }
+    .interests li { position: relative; padding-left: 17px; }
+    .interests li::before { content: ''; position: absolute; top: .75em; left: 0; width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+    .entry { padding: 0 0 23px; margin: 0 0 23px; border-bottom: 1px solid var(--line); }
+    .entry:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+    .entry h3 { font: normal 21px/1.45 var(--serif); letter-spacing: -.015em; margin: 0 0 7px; }
+    .entry p { margin-bottom: 9px; }
+    .meta { color: var(--muted); font-size: 12.5px; }
+    .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 18px; font-size: 13px; }
+    .pending { color: var(--muted); font-size: 12px; }
+    .timeline { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 20px 16px; align-items: start; }
+    .timeline time { font-size: 12px; color: var(--muted); padding-top: 4px; font-variant-numeric: tabular-nums; }
+    .timeline .event { margin: 0; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .timeline .event:last-child { border-bottom: 0; padding-bottom: 0; }
+    .event strong { font-weight: 600; }
+    .event p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+    .note-intro { margin-bottom: 18px; }
+    .note { padding: 15px 18px; background: var(--panel); margin: 0 0 9px; border-radius: 3px; display: flex; justify-content: space-between; gap: 15px; align-items: baseline; }
+    .note strong { font-weight: 550; }
+    .note .pending { white-space: nowrap; }
+    footer { padding: 9px 0 34px; color: var(--muted); font-size: 12px; }
+    footer .shell { display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+    @media (max-width: 760px) {
+      .shell { padding: 0 26px; }
+      .masthead .shell { align-items: flex-start; flex-direction: column; justify-content: center; gap: 10px; padding-top: 20px; padding-bottom: 19px; }
+      nav { gap: 8px 17px; }
+      .hero { padding: 45px 0 36px; gap: 20px; grid-template-columns: minmax(0, 1fr) 125px; }
+      .intro { font-size: 15px; }
+      section { grid-template-columns: 1fr; gap: 15px; padding: 30px 0; }
+    }
+    @media (max-width: 460px) {
+      .shell { padding: 0 20px; }
+      .hero { grid-template-columns: 1fr; }
+      .figure { display: none; }
+      .interests { grid-template-columns: 1fr; }
+      .timeline { grid-template-columns: 1fr; gap: 4px; }
+      .timeline time:not(:first-child) { margin-top: 12px; }
+      .note { display: block; }
+      .note .pending { display: block; margin-top: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    .page-links { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .page-links ul { margin: 0; padding-left: 22px; }
+    .page-links li { margin: 3px 0; }
+  </style>
+</head>
+<body id="top">
+  <header class="masthead">
+    <div class="shell">
+      <a class="brand" href="#top">Atsuhide Nagasaka</a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="papers.html">Papers</a>
+        <a href="talks.html">Talks</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name"><span>Atsuhide Nagasaka</span> <span class="name-slash" aria-hidden="true">/</span> <span class="name-ja" lang="ja">長坂 篤英</span></h1>
+        <p class="affiliation">First-year PhD student in Mathematics<br>Graduate School of Mathematical Sciences, The University of Tokyo</p>
+        <p class="intro">I study knot theory, with a particular focus on the relationship between classical and quantum knot invariants. I am also interested in problems in topology that arise from physics.<br>
+          My doctoral supervisor is <a href="https://www.ms.u-tokyo.ac.jp/~sakasai/index-j.html">Takuya Sakasai</a>.</p>
+      </div>
+      <figure class="figure">
+        <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kinoshita–Terasaka knot diagram">
+          <g id="knot-paths" fill="none" stroke="#245d55" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 139.33 103.47 C 121.57 108.66 118.93 128.13 136.91 141.2 C 151.63 151.91 166.81 140.14 178.93 123.76"/>
+            <path d="M 186.76 110.35 C 196.57 80.98 164.48 35.49 135.59 38.43 C 113.22 40.71 105.23 56.16 115.71 68.43"/>
+            <path d="M 128.18 77.68 C 136.94 82.76 145.14 87.44 147.01 102.21 C 148.64 115.12 146.75 126.37 141.6 134.99"/>
+            <path d="M 130.65 145.77 C 123.37 149.05 115.03 146.79 104.92 144.38"/>
+            <path d="M 89.7 140.94 C 77.79 137.72 67.58 132.29 60.35 120.78 C 53.85 110.43 55.76 100.97 59.39 87.22"/>
+            <path d="M 63.85 72.29 C 76.97 39.91 116.77 18.84 131.41 31.95"/>
+            <path d="M 136.8 46.09 C 136.46 55.8 128.95 63.96 121.54 73.58 C 112.07 85.9 108.44 94.26 95.65 102.65 C 85.37 109.4 75.38 112.32 66.98 116.68"/>
+            <path d="M 55.06 126.45 C 50.15 134.45 52.34 144.97 54.91 158.83 C 61.37 193.56 107.75 199.65 118.02 183.46"/>
+            <path d="M 117.75 168.7 C 111.87 159.78 96.63 156.85 97.3 142.69 C 97.77 132.86 103.42 122.1 99.09 109.63"/>
+            <path d="M 90.89 96.49 C 82.68 87.43 70.91 80.76 61.39 79.68 C 31.51 76.3 19.03 145.44 47.33 157.18"/>
+            <path d="M 62.68 159.51 C 90.02 162.99 97.13 176.35 120.03 176.04 C 158.43 175.54 204 138.72 183.38 117.36 C 177.07 110.82 166.28 104.35 154.79 102.61"/>
+          </g>
+        </svg>
+        <figcaption>The Kinoshita–Terasaka knot.</figcaption>
+      </figure>
+    </div>
+    <section id="research">
+      <div class="section-label"><h2>Research</h2><p>Interests and themes</p></div>
+      <div class="section-body">
+        <ul class="interests">
+          <li>Knot theory</li>
+          <li>Quantum invariants</li>
+          <li>Twisted Alexander polynomials</li>
+          <li>Semiclassical limits</li>
+          <li>Reidemeister torsion</li>
+          <li>Chern–Simons theory</li>
+        </ul>
+      </div>
+    </section>
+    <div class="page-links" aria-label="Academic work">
+      <ul>
+        <li><a href="papers.html">Papers</a></li>
+        <li><a href="talks.html">Talks</a></li>
+      </ul>
+    </div>
+  </main>
+  <footer><div class="shell"><span style="margin-right: auto; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 7px;"><span>E-mail:</span><span>atsunaga [at] ms.u-tokyo.ac.jp<br>atsu.naga.524 [at] outlook.jp</span></span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
